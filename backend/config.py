@@ -97,9 +97,9 @@ def load_config(overrides=None):
         "FRONTEND_ORIGIN": os.getenv("FRONTEND_ORIGIN", "http://localhost:5500"),
         # Demo-user passwords. In production they MUST come from the environment;
         # if missing, a random one is generated and printed once to the log.
-        "ADMIN_PASSWORD": os.getenv("ADMIN_PASSWORD", "" if is_prod else "Admin@12345"),
-        "ANALYST_PASSWORD": os.getenv("ANALYST_PASSWORD", "" if is_prod else "Analyst@12345"),
-        "VIEWER_PASSWORD": os.getenv("VIEWER_PASSWORD", "" if is_prod else "Viewer@12345"),
+        "ADMIN_PASSWORD": os.getenv("ADMIN_PASSWORD") or ("" if is_prod else "Admin@12345"),
+        "ANALYST_PASSWORD": os.getenv("ANALYST_PASSWORD") or ("" if is_prod else "Analyst@12345"),
+        "VIEWER_PASSWORD": os.getenv("VIEWER_PASSWORD") or ("" if is_prod else "Viewer@12345"),
         "SEED_DEMO_DATA": _flag("SEED_DEMO_DATA", False),
         "MAX_CONTENT_LENGTH": 2 * 1024 * 1024,   # 2 MB upload limit
         "MAX_BATCH_ROWS": 5000,
